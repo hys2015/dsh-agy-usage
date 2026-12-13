@@ -79,7 +79,7 @@ test('the client registers itself under the package name', () => {
   assert.equal(typeof loaded.factory, 'function')
 })
 
-test('apply injects the composer dock slot with a stable id', () => {
+test('apply injects the composer\'s own dock slot with a stable id', () => {
   const { module } = loadClient()
   assert.deepEqual([...module.inject], ['slots'])
   const injected = []
@@ -97,11 +97,11 @@ test('apply injects the composer dock slot with a stable id', () => {
     },
   }
   module.apply(ctx)
-  assert.deepEqual(injected, ['conversation.input.dock'])
+  assert.deepEqual(injected, ['conversation.composer.dock'])
   assert.equal(registered.length, 1)
-  assert.equal(registered[0].options.name, 'conversation.input.dock')
+  assert.equal(registered[0].options.name, 'conversation.composer.dock')
   assert.equal(registered[0].options.id, 'agy-quota')
-  assert.equal(registered[0].options.order, 16)
+  assert.equal(registered[0].options.order, 5)
   assert.equal(typeof registered[0].component, 'function')
 })
 
