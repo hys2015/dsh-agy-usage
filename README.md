@@ -27,7 +27,7 @@ Antigravity 用量（`dsh-agy-link`）的 DSH Go 原生显示插件。
 
 ```sh
 # 在 DSH Go 的本机终端里执行，装到手机自己的引擎
-dsh plugin add github:markheng/dsh-agy-usage
+dsh plugin add github:hys2015/dsh-agy-usage
 ```
 
 桌面版 / 网页版从本地目录装：

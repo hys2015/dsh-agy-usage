@@ -3,6 +3,14 @@
   "version": "0.2.0",
   "private": true,
   "description": "Antigravity (dsh-agy-link) quota in the DSH Go app: a status strip and a native usage panel.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hys2015/dsh-agy-usage.git"
+  },
+  "homepage": "https://github.com/hys2015/dsh-agy-usage#readme",
+  "bugs": {
+    "url": "https://github.com/hys2015/dsh-agy-usage/issues"
+  },
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
