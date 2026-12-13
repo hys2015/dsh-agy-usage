@@ -27,8 +27,7 @@ window.__ModuleLoader__.load({
     const STALE_MS = 2 * 60 * 60 * 1000
     // DS Bot renders its own composer and never mounts conversation.composer.dock
     // (DSH's own usage row is missing there too), so the row lives in the
-    // full-width zone above the composer instead and mirrors the card's gutter.
-    const GUTTER = 'var(--dsh-agy-usage-gutter, 16px)'
+    // full-width zone above the composer instead.
     const CHIP_WARN = 0.2
     const CHIP_LOW = 0.1
 
@@ -323,13 +322,23 @@ window.__ModuleLoader__.load({
       idle: 'var(--dsw-alias-state-idle-primary)',
     }
 
+    // This zone spans the whole conversation column, but the composer card is
+    // centred and capped. Mirror the card's own geometry with the variables its
+    // stylesheet uses (DS Bot's composer reads the same ones), so the row lines
+    // up with the input instead of stretching to the column edges.
     const wrapperStyle = {
       boxSizing: 'border-box',
       width: '100%',
-      maxWidth: '100%',
-      // This zone spans the whole column while the composer card is inset from
-      // it, so the same gutter keeps the row flush with the input.
-      padding: `0 ${GUTTER} 2px`,
+      display: 'flex',
+      justifyContent: 'center',
+      padding: '0 var(--dsh-composer-side-clearance, 16px) 2px',
+    }
+
+    const columnStyle = {
+      boxSizing: 'border-box',
+      width: '100%',
+      minWidth: 0,
+      maxWidth: 'var(--dsh-composer-card-max-width, min(calc(100% - 16px), 912px))',
     }
 
     const stripStyle = {
@@ -526,10 +535,11 @@ window.__ModuleLoader__.load({
         const reason = state.error ?? state.failure
         if (reason === null) return null
         return h('div', { 'data-dsh-agy-usage': 'strip', style: wrapperStyle },
-          h('div', { style: { ...stripStyle, cursor: 'default' }, title: reason }, [
-            h('span', { key: 'badge', style: badgeStyle }, 'AGY'),
-            h('span', { key: 'text', style: muteStyle }, state.failure ?? '额度读取失败'),
-          ]))
+          h('div', { style: columnStyle },
+            h('div', { style: { ...stripStyle, cursor: 'default' }, title: reason }, [
+              h('span', { key: 'badge', style: badgeStyle }, 'AGY'),
+              h('span', { key: 'text', style: muteStyle }, state.failure ?? '额度读取失败'),
+            ])))
       }
       const onRefresh = () => {
         void store.refresh()
@@ -551,10 +561,11 @@ window.__ModuleLoader__.load({
         h('span', { key: 'spacer', style: { flex: '1 1 auto' } }),
         h('span', { key: 'chevron', style: muteStyle }, open ? '收起' : '详情'),
       ])
-      return h('div', { 'data-dsh-agy-usage': 'strip', style: wrapperStyle }, [
-        open ? h(AgyQuotaPanel, { key: 'panel', model, state, onRefresh }) : null,
-        strip,
-      ])
+      return h('div', { 'data-dsh-agy-usage': 'strip', style: wrapperStyle },
+        h('div', { style: columnStyle }, [
+          open ? h(AgyQuotaPanel, { key: 'panel', model, state, onRefresh }) : null,
+          strip,
+        ]))
     }
 
     // ------------------------------------------------------------------- apply
