@@ -1,0 +1,5 @@
+# dsh-agy-usage bundle patch — mounts the host half that reads dsh-agy-link's
+# quota routes and exposes the DSH Go strip/panel declared in package.json.
+- insert:
+    - id: agy-usage
+      name: dsh-agy-usage

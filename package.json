@@ -1,0 +1,73 @@
+{
+  "name": "dsh-agy-usage",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Antigravity (dsh-agy-link) quota in the DSH Go app: a status strip and a native usage panel.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.19",
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "dsh-go",
+    "antigravity",
+    "agy",
+    "quota",
+    "usage"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/agy-usage.test.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "Antigravity 用量",
+      "en": "Antigravity usage"
+    },
+    "icon": "chart",
+    "contributes": {
+      "composer.strip": [
+        {
+          "id": "agy-quota",
+          "icon": "chart",
+          "panel": "agy-usage"
+        }
+      ],
+      "panels": [
+        {
+          "id": "agy-usage",
+          "title": {
+            "zh": "Antigravity 用量",
+            "en": "Antigravity"
+          },
+          "icon": "chart",
+          "placement": [
+            "session.tab",
+            "features"
+          ],
+          "presentation": "sheet"
+        }
+      ]
+    }
+  }
+}
