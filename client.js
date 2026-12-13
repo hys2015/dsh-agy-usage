@@ -22,6 +22,12 @@ window.__ModuleLoader__.load({
     const POLL_MS = 60 * 1000
     const TICK_MS = 30 * 1000
     const TIMEOUT_MS = 8 * 1000
+    // agy-link polls the quota backend once an hour by default
+    // (quotaPollIntervalMs), so a snapshot an hour old is normal, not stale.
+    const STALE_MS = 2 * 60 * 60 * 1000
+    // The composer card sits inside the conversation column with a gutter while
+    // this dock row spans the full column, so mirror that gutter to line up.
+    const GUTTER = 'var(--dsh-agy-usage-gutter, 16px)'
     const CHIP_WARN = 0.2
     const CHIP_LOW = 0.1
 
@@ -153,7 +159,7 @@ window.__ModuleLoader__.load({
         plan: active.plan && active.plan !== 'unknown' ? active.plan : null,
         others: snapshot.accounts.length > 1 ? snapshot.accounts.length : null,
         updatedAt: snapshot.updatedAt === null ? null : snapshot.updatedAt,
-        stale: snapshot.updatedAt !== null && now - snapshot.updatedAt > 15 * 60 * 1000,
+        stale: snapshot.updatedAt !== null && now - snapshot.updatedAt > STALE_MS,
         clockOf: (iso) => clock(iso),
       }
     }
@@ -314,6 +320,13 @@ window.__ModuleLoader__.load({
       warn: 'var(--dsw-alias-state-warn-primary)',
       error: 'var(--dsw-alias-state-error-primary)',
       idle: 'var(--dsw-alias-state-idle-primary)',
+    }
+
+    const wrapperStyle = {
+      boxSizing: 'border-box',
+      width: '100%',
+      maxWidth: '100%',
+      padding: `0 ${GUTTER}`,
     }
 
     const stripStyle = {
@@ -479,7 +492,7 @@ window.__ModuleLoader__.load({
           style: { ...muteStyle, flex: '1 1 auto', minWidth: 0 },
         }, state.failure !== null
           ? state.failure
-          : `${model.updatedAt === null ? '还没读到额度时间' : `更新于 ${new Date(model.updatedAt).toLocaleTimeString()}`}${model.stale ? ' · 可能已过期' : ''}`),
+          : `${model.updatedAt === null ? '还没读到额度时间' : `更新于 ${new Date(model.updatedAt).toLocaleTimeString()}`}${model.stale ? '（超过 2 小时未刷新）' : ''}`),
         h('button', {
           key: 'refresh',
           type: 'button',
@@ -509,7 +522,7 @@ window.__ModuleLoader__.load({
         // leaving the user staring at a hole that never opens.
         const reason = state.error ?? state.failure
         if (reason === null) return null
-        return h('div', { 'data-dsh-agy-usage': 'strip', style: { padding: '0 10px' } },
+        return h('div', { 'data-dsh-agy-usage': 'strip', style: wrapperStyle },
           h('div', { style: { ...stripStyle, cursor: 'default' }, title: reason }, [
             h('span', { key: 'badge', style: badgeStyle }, 'AGY'),
             h('span', { key: 'text', style: muteStyle }, state.failure ?? '额度读取失败'),
@@ -532,11 +545,10 @@ window.__ModuleLoader__.load({
       }, [
         h('span', { key: 'badge', style: badgeStyle }, 'AGY'),
         ...chips,
-        model.stale ? h('span', { key: 'stale', style: muteStyle }, '可能已过期') : null,
         h('span', { key: 'spacer', style: { flex: '1 1 auto' } }),
         h('span', { key: 'chevron', style: muteStyle }, open ? '收起' : '详情'),
       ])
-      return h('div', { 'data-dsh-agy-usage': 'strip', style: { padding: '0 10px' } }, [
+      return h('div', { 'data-dsh-agy-usage': 'strip', style: wrapperStyle }, [
         open ? h(AgyQuotaPanel, { key: 'panel', model, state, onRefresh }) : null,
         strip,
       ])

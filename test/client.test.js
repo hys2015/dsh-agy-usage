@@ -167,6 +167,19 @@ test('viewModel draws nothing without a usable snapshot', () => {
   assert.equal(viewModel({ accounts: [], active: null }, 1000), null)
 })
 
+test('a snapshot only looks stale after two missed hourly polls', () => {
+  const { module } = loadClient()
+  const { normalizeStatus, viewModel } = module.__test__
+  const now = Date.parse('2026-12-13T18:00:00Z')
+  const fresh = statusPayload()
+  // agy-link polls hourly, so an hour old is normal.
+  fresh.pool.accounts[0].quotas.google.updatedAt = now - 60 * 60 * 1000
+  assert.equal(viewModel(normalizeStatus(fresh, now), now).stale, false)
+  const old = statusPayload()
+  old.pool.accounts[0].quotas.google.updatedAt = now - 3 * 60 * 60 * 1000
+  assert.equal(viewModel(normalizeStatus(old, now), now).stale, true)
+})
+
 test('tone and percent map fractions onto the strip colors', () => {
   const { module } = loadClient()
   const { tone, percent } = module.__test__
