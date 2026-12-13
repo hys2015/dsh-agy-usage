@@ -25,6 +25,10 @@ window.__ModuleLoader__.load({
     // agy-link polls the quota backend once an hour by default
     // (quotaPollIntervalMs), so a snapshot an hour old is normal, not stale.
     const STALE_MS = 2 * 60 * 60 * 1000
+    // DS Bot renders its own composer and never mounts conversation.composer.dock
+    // (DSH's own usage row is missing there too), so the row lives in the
+    // full-width zone above the composer instead and mirrors the card's gutter.
+    const GUTTER = 'var(--dsh-agy-usage-gutter, 16px)'
     const CHIP_WARN = 0.2
     const CHIP_LOW = 0.1
 
@@ -323,9 +327,9 @@ window.__ModuleLoader__.load({
       boxSizing: 'border-box',
       width: '100%',
       maxWidth: '100%',
-      // Rendered inside the composer card's own dock, so the card already
-      // supplies the horizontal inset that keeps this flush with the editor.
-      padding: '0 2px 2px',
+      // This zone spans the whole column while the composer card is inset from
+      // it, so the same gutter keeps the row flush with the input.
+      padding: `0 ${GUTTER} 2px`,
     }
 
     const stripStyle = {
@@ -558,10 +562,10 @@ window.__ModuleLoader__.load({
     return {
       inject: ['slots'],
       apply(ctx) {
-        ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
-          name: 'conversation.composer.dock',
+        ctx.slots.inject('conversation.input.dock', () => ctx.slots.register({
+          name: 'conversation.input.dock',
           id: 'agy-quota',
-          order: 5,
+          order: 16,
         }, AgyQuotaStrip))
       },
       __test__: {
