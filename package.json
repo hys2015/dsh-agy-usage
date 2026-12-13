@@ -1,6 +1,6 @@
 {
   "name": "dsh-agy-usage",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Antigravity (dsh-agy-link) quota in the DSH Go app: a status strip and a native usage panel.",
   "repository": {
@@ -15,11 +15,13 @@
   "main": "./lib/index.js",
   "exports": {
     ".": "./lib/index.js",
+    "./client": "./client.js",
     "./package.json": "./package.json",
     "./cordis.patch.yml": "./cordis.patch.yml"
   },
   "files": [
     "lib",
+    "client.js",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"
@@ -39,11 +41,15 @@
   ],
   "license": "MIT",
   "scripts": {
-    "test": "node --test test/agy-usage.test.js"
+    "test": "node --test test/agy-usage.test.js test/client.test.js"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
     }
   },
   "dshGo": {
