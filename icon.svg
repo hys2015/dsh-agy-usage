@@ -1,0 +1,29 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dsh-agy-usage-base" x1="6" y1="6" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6FA8FF" />
+      <stop offset="1" stop-color="#4460E6" />
+    </linearGradient>
+    <linearGradient id="dsh-agy-usage-inner" x1="11" y1="10.5" x2="20" y2="20.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#86C5FF" />
+      <stop offset="1" stop-color="#5578EB" />
+    </linearGradient>
+    <linearGradient id="dsh-agy-usage-accent" x1="20" y1="20" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A78BFA" />
+      <stop offset="1" stop-color="#7B5AE6" />
+    </linearGradient>
+    <mask id="dsh-agy-usage-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36">
+      <rect width="36" height="36" fill="#FFFFFF" />
+      <circle cx="25" cy="25" r="7.1" fill="#000000" />
+    </mask>
+  </defs>
+  <g mask="url(#dsh-agy-usage-cutout)">
+    <circle cx="15.6" cy="15.6" r="9.6" stroke="#7DB3FF" stroke-opacity="0.45" stroke-width="3.2" />
+    <path d="M15.6 6 A9.6 9.6 0 1 1 6.15 13.93" stroke="url(#dsh-agy-usage-base)" stroke-width="3.4" stroke-linecap="round" />
+    <circle cx="15.6" cy="15.6" r="4.8" stroke="#7DB3FF" stroke-opacity="0.34" stroke-width="2.4" />
+    <path d="M15.6 10.8 A4.8 4.8 0 1 1 11.67 18.35" stroke="url(#dsh-agy-usage-inner)" stroke-width="2.6" stroke-linecap="round" />
+    <circle cx="15.6" cy="15.6" r="1.5" fill="url(#dsh-agy-usage-base)" />
+  </g>
+  <circle cx="25" cy="25" r="5.5" fill="url(#dsh-agy-usage-accent)" />
+  <path d="M25 21.5 L25.95 24.05 L28.5 25 L25.95 25.95 L25 28.5 L24.05 25.95 L21.5 25 L24.05 24.05 Z" fill="#FFFFFF" />
+</svg>

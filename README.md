@@ -13,6 +13,16 @@ DSH Go（安卓 App）：
 - **输入框状态条**：`AGY 5h余62% 7d余18%`（超 24 字会截断）
 - **原生用量面板**：同样的额度、倒计时、多账号明细，以及「刷新额度」
 
+## 斜杠命令
+
+在对话输入框里直接输入以下命令（不会发给大模型，不消耗对话 token）：
+
+- `/quota` — 查看当前 Antigravity 活跃账号的 5 小时 / 周额度、重置倒计时与具体时刻、其它模型族额度及多账号列表；
+- `/quota fresh`（别名：`/quota refresh`）— 主动触发 `dsh-agy-link` 刷新所有账号额度，并返回最新结果（无法在线刷新时回退重读本地缓存并注明）；
+- `/quota help` — 查看命令用法。
+
+> 兼容范围：在 DSH 原生界面（桌面 / Web）与 DS Bot 经典会话（Classic）中均可直接使用；DS Bot 的 Bot 私聊 / 群聊会由 DS Bot 自身屏蔽所有 DSH 宿主斜杠命令。
+
 ## 数据来源
 
 插件不自己登录、不解析 `agy` 输出，读的都是 `dsh-agy-link` 已经维护好的号池：宿主侧读它持久化的文件，浏览器侧读它自己的状态路由。
@@ -33,13 +43,14 @@ DSH Go（安卓 App）：
 
 ## 安装
 
-需要 DSH `>=0.2.1-rc.2 <0.3.0-0` 或 `>=0.3.0-alpha.1 <0.4.0-0`（桌面版 `0.3.0-rc.1` 实测可用），以及已安装并启用的 `dsh-agy-link`。
+需要 DSH `>=0.2.1-rc.2 <0.3.0-0`、`>=0.3.0-alpha.1 <0.4.0-0` 或 `>=0.4.0-rc.1 <0.5.0-0`（已适配 DSH `0.4.0-rc.1`），以及已安装并启用的 `dsh-agy-link`。
 
-手机（DSH Go）从 GitHub 装：
+手机（DSH Go）从 GitHub 装（发行说明见 [Releases](https://github.com/hys2015/dsh-agy-usage/releases)）：
 
 ```sh
 # 在 DSH Go 的本机终端里执行，装到手机自己的引擎
-dsh plugin add github:hys2015/dsh-agy-usage
+dsh plugin add github:hys2015/dsh-agy-usage#v0.4.1
+# 不加 #v0.4.1 则跟随 main 最新提交：dsh plugin add github:hys2015/dsh-agy-usage
 ```
 
 桌面版 / 网页版从本地目录装：
@@ -70,10 +81,12 @@ dsh plugin --profile web add /绝对路径/dsh-agy-usage
 
 ```sh
 npm test
-# 等价于 node --test test/agy-usage.test.js test/client.test.js
+# 等价于 node --test test/agy-usage.test.js test/command.test.js test/client.test.js
 ```
 
 宿主侧测试用临时目录里的假 `pool.json` 覆盖：活跃账号挑选、快照复用窗口、`last-good` 回退、缺文件与空号池报错、无凭据时的刷新降级、状态条 24 字上限、面板各种状态的视图，以及 `dshGo` 清单的协议限额。
+
+斜杠命令测试（`test/command.test.js`）覆盖：`/quota` 参数解析、纯文本单行摘要与详情格式（含多模型族、多账号、过期提示、缓存回退说明）、注册与卸载生命周期、`commands` 缺失时的 0.2.x 兼容、`/quota fresh` 调用 `dsh-agy-link` 内部 `/agy refresh-quota` 处理器及降级、取消信号与空号池/缺文件错误提示。
 
 客户端测试用假的 ModuleLoader 加载 `client.js`，覆盖：注册到 `conversation.input.dock` 的槽位与 id、`/status` 响应（含 `pool` 直接与裸号池两种形状）的归一化、状态条 chip 与面板行的生成、缺省窗口时隐藏 chip、倒计时与时钟格式、失败时保留上一次好数据、401 时不编数字、刷新走 `POST /plugins/agy-link/pool/refresh-quota`。
 
